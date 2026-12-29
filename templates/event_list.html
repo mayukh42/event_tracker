@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Events · Event Tracker{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>Events</h1>
+        <a class="button primary" href="{{ url_for('new_event') }}">
+            New event
+        </a>
+    </div>
+
+    <nav class="filter-controls" aria-label="Filter events by date">
+        {% for value, label in [
+            ('all', 'All'),
+            ('today', 'Today'),
+            ('week', 'This Week'),
+            ('month', 'This Month'),
+            ('year', 'This Year')
+        ] %}
+            <a
+                class="button {% if active_filter == value %}active{% endif %}"
+                href="{{ url_for(
+                    'list_events',
+                    filter=value,
+                    sort=sort,
+                    direction=direction
+                ) }}"
+                {% if active_filter == value %}aria-current="page"{% endif %}
+            >
+                {{ label }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    <section class="sort-controls" aria-label="Sort events">
+        {% for field in ['type', 'timestamp', 'duration'] %}
+            <div class="sort-group">
+                <span>{{ field|capitalize }}</span>
+
+                <a
+                    class="button {% if sort == field and direction == 'asc' %}active{% endif %}"
+                    href="{{ url_for(
+                        'list_events',
+                        filter=active_filter,
+                        sort=field,
+                        direction='asc'
+                    ) }}"
+                    aria-label="Sort {{ field }} ascending"
+                    title="Ascending"
+                >
+                    <span aria-hidden="true">↑</span>
+                </a>
+
+                <a
+                    class="button {% if sort == field and direction == 'desc' %}active{% endif %}"
+                    href="{{ url_for(
+                        'list_events',
+                        filter=active_filter,
+                        sort=field,
+                        direction='desc'
+                    ) }}"
+                    aria-label="Sort {{ field }} descending"
+                    title="Descending"
+                >
+                    <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+        {% endfor %}
+    </section>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Timestamp</th>
+                    <th>Duration</th>
+                    <th>Remarks</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                    <tr>
+                        <td>{{ event['name'] }}</td>
+                        <td>
+                            <span class="tag tag-{{ event['type'] }}">
+                                {{ event['type'] }}
+                            </span>
+                        </td>
+                        <td>{{ event['timestamp'] }}</td>
+                        <td>{{ event['duration'] }}</td>
+                        <td class="remarks">{{ event['remarks'] }}</td>
+                        <td>
+                            <a
+                                class="button"
+                                href="{{ url_for(
+                                    'edit_event',
+                                    event_id=event['id']
+                                ) }}"
+                            >
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">No events yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

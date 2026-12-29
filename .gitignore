@@ -1,0 +1,47 @@
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# Linting and type checking
+.mypy_cache/
+.ruff_cache/
+
+# Flask/local application data, including SQLite databases
+instance/
+
+# Local configuration and secrets
+.env
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+vendor
+node_modules
+
+# ai prompts
+ai/prompts
