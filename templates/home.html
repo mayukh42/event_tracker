@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Home · Events Tracker{% endblock %}
+
+{% block content %}
+<section class="home-page">
+    <div class="home-banner">
+        <h1>Events Tracker</h1>
+    </div>
+
+    <section class="distribution" aria-labelledby="distribution-title">
+        <h2 id="distribution-title">Event type distribution</h2>
+        <p class="distribution-total">
+            {{ total_events }} total event{{ "s" if total_events != 1 else "" }}
+        </p>
+
+        <div class="chart-container">
+            <svg
+                class="pie-chart"
+                viewBox="0 0 200 200"
+                role="img"
+                aria-labelledby="pie-chart-title"
+            >
+                <title id="pie-chart-title">Event types across all records</title>
+                {% if total_events == 0 %}
+                    <circle
+                        cx="100"
+                        cy="100"
+                        r="100"
+                        fill="var(--color-chart-empty)"
+                    ></circle>
+                {% else %}
+                    {% for segment in chart_data %}
+                        {% if segment.count %}
+                            {% if segment.full_circle %}
+                                <circle
+                                    cx="100"
+                                    cy="100"
+                                    r="100"
+                                    fill="{{ segment.color }}"
+                                ></circle>
+                            {% else %}
+                                <path
+                                    d="{{ segment.path }}"
+                                    fill="{{ segment.color }}"
+                                    stroke="#ffffff"
+                                    stroke-width="1"
+                                ></path>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </svg>
+
+            <ul class="chart-legend" aria-label="Event type counts">
+                {% for item in chart_data %}
+                    <li>
+                        <span
+                            class="chart-swatch"
+                            style="background-color: {{ item.color }}"
+                            aria-hidden="true"
+                        ></span>
+                        <span>{{ item.type }}</span>
+                        <strong>{{ item.count }} ({{ item.percentage }}%)</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if total_events == 0 %}
+            <p class="empty-chart-message">
+                No events yet. Add an event to see the distribution.
+            </p>
+        {% endif %}
+    </section>
+
+    <div class="home-actions">
+        <a class="button primary" href="{{ url_for('list_events') }}">View events</a>
+        <a class="button" href="{{ url_for('new_event') }}">New event</a>
+    </div>
+</section>
+{% endblock %}
