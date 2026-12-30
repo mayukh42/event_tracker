@@ -85,6 +85,40 @@ python app.py
 
 ```
 
+## Run tests
+
+```
+python -m unittest discover -s tests -v
+```
+
+## Check outbound connectivity on container
+
+### TCP check 
+
+As curl, wget, nc, nslookup, or even ping are not installed in the container, use bash's inbuilt /dev/tcp to open a tcp connection to host/port:
+
+```
+# open terminal to container
+docker exec -it  strata bash
+
+# run the tcp check
+timeout 3 bash -c "< /dev/tcp/1.1.1.1/443" && echo "IP Online" || echo "IP Offline"
+```
+
+It should give the below output
+
+```
+bash: connect: Network is unreachable
+bash: line 1: /dev/tcp/1.1.1.1/443: Network is unreachable
+IP Offline
+```
+
+### Domain check (untested, redundant as TCP check supercedes it)
+
+```
+timeout 3 bash -c "</dev/tcp/https://google.com" && echo "DNS & Web Online" || echo "Failed"
+```
+
 ## Prompts
 
 ### 1
