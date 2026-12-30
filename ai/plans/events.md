@@ -34,7 +34,7 @@ git remote add origin <repository-URL>
 git fetch origin
 
 # 3. Rebase your feature commits onto remote main
-git rebase origin/main --allow-unrelated-histories
+git rebase origin/main
 
 # 4. Push your feature branch up
 git push -u origin feature
